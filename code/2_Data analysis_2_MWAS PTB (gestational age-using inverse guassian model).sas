@@ -23,8 +23,8 @@ LIBNAME atlaa "C:\Users\MREN30\OneDrive - Emory\1_Ongoing_project\OMIT PTB R01\M
 
 /**********macro for extracting modeling results******/
 /*---macro1: create blank dataset---*/
-*macro parameters　F
-	NAME　F name of blank dataset;
+*macro parametersﾂ　F
+	NAMEﾂ　F name of blank dataset;
 %MACRO BLK_DF(NAME);
 DATA &NAME.;
   LENGTH Components $8. cPctCg 8. LCL_c 8. UCL_c 8. tvalue_c 8. Pvalue_c 8. cPctCg_CI $29.
@@ -32,11 +32,11 @@ DATA &NAME.;
 RUN;
 %MEND BLK_DF;
 /*---macro2:extract PctCg, LCL, UCL, Pvalue for each metabolite---*/
-*macro parameters　F
-DF　Fname of input dataset
-META　Fmetabolites
+*macro parametersﾂ　F
+DFﾂ　Fname of input dataset
+METAﾂ　Fmetabolites
 OUTCOME: name of Y variable used
-OUTDF　Fname of output dataset;
+OUTDFﾂ　Fname of output dataset;
 %MACRO PctCg_genmod(DF, META, OUTCOME, VISIT, OUTDF);
 /*part1: estimate aPctCg*/
 ODS OUTPUT ParameterEstimates = _TMP;
