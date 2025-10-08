@@ -5,6 +5,7 @@ This repository contains code files, demo data, and source data for OMIT PTB Aim
 ## 1. Equipments that used for running code files
 ### 1.1 Hardware
 Below is the hardware that used for the manuscript. We recommend a hardware with at least 4GB RAM and 4 cores.<br/>
+
 Dell Latitude 7350, Intel(R) Core(TM) Ultra 7 165U 1.70GHz <br/>
 RAM: 32GB <br/>
 System type: Windows 11 (64-bit) operating system <br/>
