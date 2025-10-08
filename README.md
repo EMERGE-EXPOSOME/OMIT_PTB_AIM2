@@ -5,7 +5,9 @@ This repository contains code files, demo data, and source data for OMIT PTB Aim
 ## 1. Equipments that used for running code files
 ### 1.1 Computer
 Dell Latitude 7350, Intel(R) Core(TM) Ultra 7 165U 1.70GHz
+
 RAM: 32GB
+
 System type: Windows 11 (64-bit) operating system
 
 ### 1.2 Software (versions)
