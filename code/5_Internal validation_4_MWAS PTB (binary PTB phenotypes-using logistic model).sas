@@ -19,7 +19,7 @@ LIBNAME atlaa "&path.";
 /**********macro for extracting modeling results******/
 /*---macro1: create blank dataset---*/
 *macro parameters: 
-	NAMEÅ: name of blank dataset;
+	NAME¬Å: name of blank dataset;
 %MACRO BLK_DF(NAME);
 DATA &NAME.;
   LENGTH Components $8. cOR 8. LCL_c 8. UCL_c 8. tvalue_c 8. Pvalue_c 8. cOR_CI $29.
@@ -28,12 +28,12 @@ RUN;
 %MEND BLK_DF;
 
 /*---macro2:extract OR, LCL, UCL, Pvalue for each metabolite---*/
-*macro parametersÅ:
+*macro parameters¬Å:
 DF: name of input dataset
-METAÅ: metabolites
+META¬Å: metabolites
 OUTCOME: name of Y variable used
 VISIT: VISIT TIME (1 OR 2)
-OUTDFÅ: name of output dataset;
+OUTDF¬Å: name of output dataset;
 %MACRO OR_LOGISTIC(DF, VISIT, META, OUTCOME, OUTDF);
 /*part1: estimate aOR*/
 ODS OUTPUT ParameterEstimates = _TMP;
