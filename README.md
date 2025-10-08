@@ -1,2 +1,58 @@
-# OMIT_PTB_AIM2
-Code files and source data for OMIT PTB Aim2 manuscript. This study, led by Dr. Ren, aims to explore metabolic perturbtaions linking traffic-related air pollution to preterm birth in the Atlanta African American Maternal-Child cohort. 
+
+## Brief description about this repo
+This repository contains code files, demo data, and source data for OMIT PTB Aim2 manuscript. This study, led by Dr. Ren et al, aims to explore metabolic perturbtaions linking traffic-related air pollution to preterm birth in the Atlanta African American Maternal-Child cohort.
+
+## 1. Equipments that used for running code files
+### 1.1 Computer
+Dell Latitude 7350, Intel(R) Core(TM) Ultra 7 165U 1.70GHz
+RAM: 32GB
+System type: Windows 11 (64-bit) operating system
+
+### 1.2 Software (versions)
+- R (version 4.4.1, open-source, GNU General Public License)
+- SAS (version 9.4, proprietary, institutionally licensed through Emory University)
+- ArcGIS Pro (version 3.5.0, proprietary, institutionally licensed through Emory University)
+- MetaboAnalyst (version 6.0, open-source online tool)
+
+For R packages, 
+| Package name | Package version |
+| ------------- | ------------- |
+| apLCMS | 6.6.9
+| ComplexUpset | 1.3.3
+| corrplot | 0.95
+| data.table | 1.16.4
+| ddpcr | 1.15.2 
+| dplyr | 1.1.4
+| ggbreak | 0.1.4
+| ggplot2 | 3.5.1
+| ggpubr | 0.6.0
+| ggridges | 0.5.6
+| ggtext | 0.1.2
+| glue | 1.8.0
+| kableExtra | 1.4.0
+| lubridate | 1.9.4
+| magrittr | 2.0.3
+| mediation | 4.5.0
+| metapone | 1.12.0
+| patchwork | 1.3.0
+| purrr | 1.0.4
+| qgcomp | 2.16.4
+| R6 | 2.6.1
+| RColorBrewer | 1.1-3
+| readxl | 1.4.3
+| rlist | 0.4.6.2
+| sf | 1.0-19
+| statmod | 1.5.0
+| stringr | 1.5.1
+| tableone | 0.13.2
+| tictoc | 1.2.1
+| tidyverse | 2.0.0
+| UpSetR | 1.4.0
+| xMSanalyzer | 2.0.6.1
+
+
+
+Before getting started, the 
+```r
+rm(list=(ls()))
+```
