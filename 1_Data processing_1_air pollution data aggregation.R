@@ -53,7 +53,6 @@ survey %<>%
        "GA_DAYS", # Completed gestational weeks
        "GA_Method", # Gestational age calculation method
        "mode", # type of delivery, including c-section and vaginal
-       "c_htn", # chronic hypertension? 
        "Other_Chronic", 
        "FirstPrenatalBMI", # BMI at first visit
        grep("Tobacco|tobacco",var_names,value = T), 
@@ -248,9 +247,9 @@ lonlat_v1  %>%
                   end_3tri = third_tri_end_date, # 3rd trimester
                 start_3tri = second_tri_end_date + 1,
                 # time windows before conception
-                  end_3y.cpt = conception_date, # 3 year before conception, need discussion: whether -1 or not
+                  end_3y.cpt = conception_date, # 3 year before conception
                 start_3y.cpt = conception_date - 365*3 + 1,
-                  end_1y.cpt = conception_date, # 1 year before conception, need discussion: same question
+                  end_1y.cpt = conception_date, # 1 year before conception
                 start_1y.cpt = conception_date - 365 + 1,
                   end_6m.cpt = conception_date, # 6 months before conception
                 start_6m.cpt = conception_date - 180 + 1,

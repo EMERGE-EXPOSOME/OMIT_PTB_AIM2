@@ -17,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "apLCMS", 
                "xMSanalyzer",
                "statmod"
@@ -40,6 +38,7 @@ res_XtoM = readRDS(str_c(outpath, "/DataAnalysis_4_Pathway_analysis_XtoM/",
                         "Pathway_and_signatures_results_XtoM.rds"))
 res_MtoY = readRDS(str_c(outpath, "/DataAnalysis_5_Pathway_analysis_MtoY/",
                         "Pathway_and_signatures_results_MtoY.rds"))
+
 # have a glance at the data
 res_XtoM$pathways[[1]]
 
@@ -199,7 +198,6 @@ pathways_MtoY_v2 %>% .$value %>% unique() -> my.v2
 #find intersection
 intersect(xm.v2, my.v2)
 union(xm.v2, my.v2)
-
 
 ### 1.2.2 match metabolomic signatures that matched into pathways ---- 
 pos_adduct <- c("M+2ACN+H", "M+ACN+H", "M+ACN+Na", "M+H", "M+K", "M+Na")

@@ -17,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "apLCMS", 
                "xMSanalyzer",
                "statmod"
@@ -91,7 +89,7 @@ fread(str_c(outpath,"/DataAnalysis_7_Metabolite_annotation_MtoY",
   fwrite(str_c(outpath,"/DataAnalysis_8_PairwiseMediation", 
           "/Candidate_mediators_MtoY_v2.csv"))
 
-## export files for mzMine ----
+## export files for mzMine (to extract EIC plots for metabolite confirmation) ----
 # MtoY
 fread(str_c(outpath,"/DataAnalysis_8_PairwiseMediation", 
           "/Candidate_mediators_MtoY_v1.csv")) -> visit1

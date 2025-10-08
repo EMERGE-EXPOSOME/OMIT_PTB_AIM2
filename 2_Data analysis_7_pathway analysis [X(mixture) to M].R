@@ -1,7 +1,6 @@
 rm(list=(ls()))
 # 1- Prepare steps -------------------------------------
 # load package ---------
-# load package ---------
 pacman::p_load("readxl",
                "writexl",
                "purrr",
@@ -18,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "statmod", 
                "R6", 
 			         "tictoc", 
@@ -34,10 +31,10 @@ work.dir = str_c(getwd(), "")
 inpath <- str_c(work.dir, "/1_Original_data")
 outpath <- str_c(work.dir, "/3_Outputs")
 
-if(!dir.exists(str_c(outpath, "/DataAnalysis_4_Pathway_analysis_XtoM/Mixture_analysis_qgcomp"))) dir.create(str_c(outpath, "/DataAnalysis_4_Pathway_analysis_XtoM/Mixture_analysis_qgcomp"))
+if(!dir.exists(str_c(outpath, "/DataAnalysis_4_Pathway_analysis_XtoM/Mixture_analysis_qgcomp"))) 
+  dir.create(str_c(outpath, "/DataAnalysis_4_Pathway_analysis_XtoM/Mixture_analysis_qgcomp"))
 
 # 2-metapone for individual air pollution and metabolome----
-
 # prepare pa and hmdbCompMZ datasets for metapone----
 pa<-readRDS(str_c(getwd(), 
                   "/4_TMP_metapone_and_pathway_analysis", 
@@ -49,7 +46,7 @@ pa<-pa %>% filter(flag==1) # level-1 list
 # set parameters----
 pos_adduct <- c("M+2ACN+H", "M+ACN+H", "M+ACN+Na", "M+H", "M+K", "M+Na")
 neg_adduct <- c("M-2H", "M-H2O-H", "M-H", "M+Na-2H", "M+Cl")
-p_thres <- 0.05  # raw p value into metapone, and we will use adjusted p values in metapone results for display?
+p_thres <- 0.05  # raw p value into metapone
 n_permu <- 1000
 
 # Initial res to store metapone results----
@@ -69,29 +66,6 @@ fread(str_c(outpath, "/Met2020_mean.triplicate_log2.transformed_hilic.csv"))  %>
 res = readRDS(str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome/Mixture_analysis_qgcomp", 
                        "/MWAS_AirPollution_mixture_Crosssectional_results.rds"))
 
-# extract longitudinal results, which was executed at cluster
-file_names = list.files(path = str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome/Mixture_analysis_qgcomp"), pattern= "\\w+_mixture_Longitudinal_\\w+.rds$")
-purrr::map(file_names,
-  ~ {
-    readRDS(str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome/Mixture_analysis_qgcomp/", 
-                      .x))[[1]] -> tmp1 # [[1]] for coefficients
-    readRDS(str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome/Mixture_analysis_qgcomp/", 
-                      .x))[[2]] -> tmp2 # [[2]] for weights for each component in mixture
-    mode = str_extract(.x, "c18|hilic")
-    time_window = str_extract(.x, "(1m|3m|6m|1y|cpt)")
-    res[["v12"]][[mode]][["coef"]][[time_window]] = tmp1
-    res[["v12"]][[mode]][["weight"]][[time_window]] = tmp2
-    return(res)
-    }
-)
-# save results
-saveRDS(res, file = str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome/Mixture_analysis_qgcomp", 
-                       "/MWAS_AirPollution_mixture_All(cros_and_long)_results.rds"))
-
-res = readRDS(file = str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome/Mixture_analysis_qgcomp", 
-                       "/MWAS_AirPollution_mixture_All(cros_and_long)_results.rds"))
-
-
 # glance
 res$v1$c18$coef %>% ls()
 res$v1$hilic$coef %>% ls()
@@ -100,12 +74,6 @@ res$v2$hilic$coef %>% ls()
 
 res$v1$c18$coef[["1m"]]
 res$v2$c18$coef[["1m"]]
-
-
-res$v1$hilic$weight[["1m"]] %>% 
-  dplyr::filter(Outcome == "V2174")
-res$v1$hilic$coef[["1m"]] %>% 
-  dplyr::filter(Outcome == "V2174") %>% .$P.value
 
 # FUNCTION to execute metapone for listed files----
 F_metapone = function(visit = "v1", # v1, v2
@@ -214,13 +182,12 @@ map(res.list, ~ {
   .x[[2]] -> res_mtp$pathways[[.x[[1]]]]
   .x[[3]] -> res_mtp$features[[.x[[1]]]]
 })
-plan(sequential) # ~xxx hours
+plan(sequential) # ~3 hours
 tictoc::toc()
 
 # save res_mtp
 saveRDS(res_mtp, file = str_c(outpath, "/DataAnalysis_4_Pathway_analysis_XtoM/Mixture_analysis_qgcomp", 
                "/Pathway_and_signatures_results_XtoM_mixture.rds"))
-
 
 
 # 3- Export counts of pvalues for each set of XtoM----------------

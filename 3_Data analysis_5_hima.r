@@ -17,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "apLCMS", 
                "xMSanalyzer",
                "statmod", 
@@ -35,7 +33,7 @@ outpath <- str_c(work.dir, "/3_Outputs")
 # 1.1 XtoM
 anno.XtoM = fread(str_c(outpath, "/DataAnalysis_6_Metabolite_annotation_XtoM", 
             "/Annotated_metabolites_XtoM_thresholds_mz10ppm_rawp0.05.csv")) %>% 
-              dplyr::filter(Visit != "v12")
+              dplyr::filter(Visit %in% c("v1", "v2"))
 anno.XtoM %>% 
   group_by(MWAS_grp, Visit, Mode, Components) %>% 
   dplyr::mutate(tmp = 1:n()) %>% 
@@ -57,7 +55,7 @@ anno.XtoM %<>%
 # 1.2 MtoY
 anno.MtoY = fread(str_c(outpath, "/DataAnalysis_7_Metabolite_annotation_MtoY", 
             "/Annotated_metabolites_MtoY_thresholds_mz10ppm_rawp0.05.csv")) %>% 
-              dplyr::filter(Visit != "v12")
+              dplyr::filter(Visit %in% c("v1", "v2"))
 anno.MtoY %>% 
   group_by(MWAS_grp, Visit, Mode, Components) %>% 
   dplyr::mutate(tmp = 1:n()) %>% 

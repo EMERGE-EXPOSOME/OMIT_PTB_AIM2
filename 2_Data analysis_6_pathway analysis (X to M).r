@@ -12,13 +12,10 @@ pacman::p_load("readxl",
                "rlist", 
                "tidyverse", 
                "tableone", 
-               "gghalves", 
                "ddpcr",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "statmod", 
                "R6", 
 			         "tictoc", 
@@ -48,7 +45,7 @@ pa<-pa %>% filter(flag==1) # level-1 list
 # set parameters----
 pos_adduct <- c("M+2ACN+H", "M+ACN+H", "M+ACN+Na", "M+H", "M+K", "M+Na")
 neg_adduct <- c("M-2H", "M-H2O-H", "M-H", "M+Na-2H", "M+Cl")
-p_thres <- 0.05  # raw p value into metapone, and we will use adjusted p values in metapone results for display?
+p_thres <- 0.05  # raw p value into metapone
 n_permu <- 1000
 
 # Initial res to store metapone results----
@@ -65,15 +62,9 @@ res1 %>% ls()
 res2 = readRDS(str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome", 
                        "/MWAS_AirPollution_Metabolome_visit2.rds"))
 res2 %>% ls()
-res12 = readRDS(str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome", 
-                       "/MWAS_AirPollution_Metabolome_visit1plus2.rds"))
-
-# glance
-res12 %>% ls()
 
 res1[[1]][["c18"]]
 res2[[1]][["c18"]]
-res12[[1]][["c18"]]
 
 # import untargeted metabolomic mz and retention time information----
 fread(str_c(outpath, "/Met2020_mean.triplicate_log2.transformed_C18.csv"))  %>% 
@@ -169,8 +160,6 @@ map(res.list, ~ {
   .x[[3]] -> res_mtp$features[[.x[[1]]]]
 })
 plan(sequential) # ~xxx hours
-
-
 
 # execute visit2
 tictoc::tic()

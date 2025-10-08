@@ -17,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "statmod", 
                "R6", 
 			         "tictoc", 
@@ -42,7 +40,7 @@ pa<-pa %>% filter(flag==1)
 # set parameters----
 pos_adduct <- c("M+2ACN+H", "M+ACN+H", "M+ACN+Na", "M+H", "M+K", "M+Na")
 neg_adduct <- c("M-2H", "M-H2O-H", "M-H", "M+Na-2H", "M+Cl")
-p_thres <- 0.05  ### p-value 0.05
+p_thres <- 0.05  # p-value 0.05
 n_permu <- 1000
 
 # Initial res to store metapone results----
@@ -143,7 +141,7 @@ tictoc::tic()
 res.list = furrr::future_map2(list.filenames_neg,
                               list.filenames_pos,
                               F_metapone)
-tictoc::toc() # 6.17 hours
+tictoc::toc() # 6.17 hours using 5 cores
 plan(sequential) 
 # extract list information into global res_mtp R6 object
 map(res.list, ~ {
@@ -154,7 +152,6 @@ map(res.list, ~ {
 # save res_mtp
 saveRDS(res_mtp, file = str_c(outpath, "/DataAnalysis_5_Pathway_analysis_MtoY", 
                "/Pathway_and_signatures_results_MtoY.rds"))
-
 
 # 2- Export counts of pvalues for each set of MtoY----------------
 # visit 1----

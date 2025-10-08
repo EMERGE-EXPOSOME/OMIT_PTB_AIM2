@@ -17,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "apLCMS", 
                "xMSanalyzer",
                "statmod", 
@@ -148,7 +146,7 @@ full_join(
 
 # export for network visualization using MetaboAnalyst and Cytoscape
 pairs %>% 
-  dplyr::filter(Visit != "v12") %>% # we didn't consider the longitudinal setting further 
+  dplyr::filter(Visit %in% c("v1", "v2")) %>% # we didn't consider the longitudinal setting further 
   dplyr::select(Components, Mode) %>% 
   left_join(confirmed_metabolites %>% 
               dplyr::select(mz, time, Components, Mode, Metabolite_1:Metabolite_6),
@@ -165,7 +163,7 @@ confirmed_metabolites
 # 3 Run pairwise mediation analysis ---- 
 ## 3.1 individual pollutant and cross-sectional setting ---- 
 pairs  %>% 
-  dplyr::filter(Exposure != "mixture" & Visit != "v12") -> pair_1
+  dplyr::filter(Exposure != "mixture" & Visit %in% c("v1", "v2")) -> pair_1
 
 Pairwise_1 = function(i){
   # assign data
@@ -232,7 +230,7 @@ res.medi.1 %>%
 ### since there is no built-in function for mediation analysis where environmental mixture as exposures ###
 ### here we conducted bootstrap procedure to estimate ###
 pairs  %>% 
-  dplyr::filter(Exposure == "mixture" & Visit != "v12") -> pair_2
+  dplyr::filter(Exposure == "mixture" & Visit %in% c("v1", "v2")) -> pair_2
 
 pair_2
 

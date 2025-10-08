@@ -17,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "apLCMS", 
                "xMSanalyzer",
                "statmod", 
@@ -111,15 +109,8 @@ XtoM %>%
 XtoM_list %>% 
   as_tibble()
 
-## 2.2 export confirmed metabolites for further processing ----
-# XtoM_list %>%
-#   fwrite(str_c(outpath, "/DataAnalysis_8_PairwiseMediation", 
-#                         "/0_Confirmed_metabolites_XtoM_rawp0.05.csv"))
-# MtoY_list %>%
-#   fwrite(str_c(outpath, "/DataAnalysis_8_PairwiseMediation", 
-#                         "/0_Confirmed_metabolites_MtoY_rawp0.05.csv"))
 
-## 2.3 Conduct Pairwise mediation analyses ----
+## 2.2 Conduct Pairwise mediation analyses ----
 load(str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome", 
                           "/!Data_for_DataAnalysis_4.rdata"))
 ls()
@@ -142,7 +133,7 @@ pairs$Exposure %>% table()
 # 3 Run pairwise mediation analysis ---- 
 ## 3.1 individual pollutant and cross-sectional setting ---- 
 pairs  %>% 
-  dplyr::filter(Exposure != "mixture" & Visit != "v12") -> pair_1
+  dplyr::filter(Exposure != "mixture" & Visit %in% c("v1", "v2")) -> pair_1
 
 ## 3.2 generate season variable  ----
 df_c18.1  %<>% 
@@ -306,7 +297,7 @@ res.medi %>%
 ### since there is no built-in function for mediation analysis where environmental mixture as exposures ###
 ### here we conducted bootstrap procedure to estimate ###
 pairs  %>% 
-  dplyr::filter(Exposure == "mixture" & Visit != "v12") -> pair_2
+  dplyr::filter(Exposure == "mixture" & Visit %in% c("v1", "v2")) -> pair_2
 
 pair_2
 

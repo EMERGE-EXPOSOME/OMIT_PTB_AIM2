@@ -18,14 +18,11 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "statmod")
 # set work directory----------
 work.dir = str_c(getwd(), "")
 inpath <- str_c(work.dir, "/1_Original_data")
 outpath <- str_c(work.dir, "/3_Outputs")
-# outpath <- str_c(getwd(), "")
 
 # Create output folder for the upcoming MWAS results of traffic-related air pollution and metabolomic signatures
 if(!file.exists(str_c(outpath,"/DataAnalysis_3_AirPollution_Metabolome"))){
@@ -44,26 +41,24 @@ df_hilic.1 # 1st visit
 df_hilic.2 # 2nd visit
 df_hilic.12 # 1st + 2nd visit
 
-
 df_c18.2$SpPTBvsHealthyFullTerm %>% table(useNA = "always")
+
 # create TableOne-----
 # of note: in 2.3.1, here we did not exclude participants without TRAP data
 tt = c("age_enrollment", "FirstPrenatalBMI", "TAM_comb", # covariates in DAG
        "infant_sex", "gasamp1_wk.10", "gasamp2_wk.10", # modifiers
        "income_3cat", "insurrance", "Education_3.level", "parity_3cat", # other covariates
-       "c_htn", "gh", "gdm", # other complications
+       "gh", "gdm", # other complications
        "GA_deli", "preterm_3cat") 
 cat = c("TAM_comb", # covariates in DAG
        "infant_sex", # modifiers
        "income_3cat", "insurrance", "Education_3.level", "parity_3cat", # other covariates
-       "c_htn", "gh", "gdm", "preterm_3cat") # other complications
+       "gh", "gdm", "preterm_3cat") # other complications
 
 # create TableOne visit1 ----
 tab1 <-  print(CreateTableOne(vars = tt, 
                               data = df_c18.1, factorVars = cat,
                               includeNA = FALSE),
-               # exact = c("gdm"),
-               # nonnormal = c(),
                showAllLevels = TRUE)
 rownames(tab1)  %>% as_tibble()  %>%
   cbind(tab1 %>% as_tibble()) %>%
@@ -75,8 +70,6 @@ rownames(tab1)  %>% as_tibble()  %>%
 tab2 <-  print(CreateTableOne(vars = tt, 
                               data = df_c18.2, factorVars = cat,
                               includeNA = FALSE),
-               # exact = c("gdm"),
-               # nonnormal = c(),
                showAllLevels = TRUE)
 rownames(tab2)  %>% as_tibble()  %>%
   cbind(tab2 %>% as_tibble()) %>%
@@ -85,11 +78,11 @@ rownames(tab2)  %>% as_tibble()  %>%
   writexl::write_xlsx(stringr::str_c(outpath,"/Tables", 
                                   "/TableOne_visit2.xlsx"))
 
-###You are now ready for the MWAS data analysis----
-
+###You are now ready for the MWAS data analysis###
 # 2- Metabolomics-wide Association Study (MWAS)------------------------------
 
 # test = df_c18.1[, 1:150] # subset smaller data to test the customized fuction is workable
+
 # 2.1 cross-sectional setting --------------------
 Ex.coef.cros = function(
   expo = "PM25_avg_6m", # air pollution features
@@ -116,7 +109,7 @@ Ex.coef.cros = function(
   data_c18 %>% dplyr::select(matches("V\\d+")) -> M
   data_c18 %>% dplyr::select(all_of(gasamp), 
                              all_of(c("age_enrollment", "FirstPrenatalBMI", "TAM_comb", "Education_3.level",
-                                      "infant_sex", "income_3cat", "parity_3cat",  "c_htn", "gh"))) -> C
+                                      "infant_sex", "income_3cat", "parity_3cat"))) -> C
   df <- dplyr::bind_cols(X, M, C)
   name <- colnames(M)
 
@@ -197,7 +190,7 @@ Ex.coef.cros = function(
   data_hilic %>% dplyr::select(matches("V\\d+")) -> M
   data_hilic %>% dplyr::select(all_of(gasamp), 
                                all_of(c("age_enrollment", "FirstPrenatalBMI", "TAM_comb", "Education_3.level",
-                                      "infant_sex", "income_3cat", "parity_3cat",  "c_htn", "gh"))) -> C
+                                      "infant_sex", "income_3cat", "parity_3cat"))) -> C
   df <- dplyr::bind_cols(X, M, C)
   name <- colnames(M)
   
@@ -227,26 +220,9 @@ names(out.APtoM.v1)=c("PM25_avg_1y","PM25_avg_6m","PM25_avg_3m","PM25_avg_1m","P
 future::plan(sequential)
 tictoc::toc() # ~ 1637 second
 
-
-# ########### update cpt list elements ##################
-# out.APtoM.v1 = readRDS(file = str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome", 
-#                                    "/MWAS_AirPollution_Metabolome_visit1.rds"))
-# out.APtoM.v1 %>% list.names()
-# names(out.APtoM.v1)=c("PM25_avg_1y","PM25_avg_6m","PM25_avg_3m","PM25_avg_1m","PM25_avg_cpt", 
-#             "NOx_avg_1y","NOx_avg_6m","NOx_avg_3m","NOx_avg_1m","NOx_avg_cpt",
-#             "CO_avg_1y","CO_avg_6m","CO_avg_3m","CO_avg_1m","CO_avg_cpt")
-# tictoc::tic()
-# map2(.x = c("PM25_avg_cpt", "NOx_avg_cpt", "CO_avg_cpt"), 
-#      .y = c(rep("gasamp1_wk.10", 3)), 
-#      ~Ex.coef.cros(.x, .y)) -> new.cpt
-# names(new.cpt)=c("PM25_avg_cpt", "NOx_avg_cpt","CO_avg_cpt")
-# tictoc::toc() # ~ 900s
-# out.APtoM.v1 = modifyList(out.APtoM.v1, new.cpt)
-# ########### update cpt list elements end ##################
-
+# save results for visit-1
 saveRDS(out.APtoM.v1, file = str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome", 
                                    "/MWAS_AirPollution_Metabolome_visit1.rds"))
-
 
 # 2.1.2 for single visit (v2)------------------------------------------
 # execute
@@ -263,32 +239,15 @@ names(out.APtoM.v2)=c("PM25_avg_1y","PM25_avg_6m","PM25_avg_3m","PM25_avg_1m","P
 future::plan(sequential)
 tictoc::toc() # ~0.5 hours
 
-# ########### update cpt list elements ##################
-# out.APtoM.v2 = readRDS(file = str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome", 
-#                                    "/MWAS_AirPollution_Metabolome_visit2.rds"))
-# out.APtoM.v2 %>% list.names()
-# names(out.APtoM.v2)=c("PM25_avg_1y","PM25_avg_6m","PM25_avg_3m","PM25_avg_1m","PM25_avg_cpt", 
-#             "NOx_avg_1y","NOx_avg_6m","NOx_avg_3m","NOx_avg_1m","NOx_avg_cpt",
-#             "CO_avg_1y","CO_avg_6m","CO_avg_3m","CO_avg_1m","CO_avg_cpt")
-# tictoc::tic()
-# map2(.x = c("PM25_avg_cpt", "NOx_avg_cpt", "CO_avg_cpt"), 
-#      .y = c(rep("gasamp2_wk.10", 3)), 
-#      ~Ex.coef.cros(.x, .y)) -> new.cpt
-# names(new.cpt)=c("PM25_avg_cpt", "NOx_avg_cpt","CO_avg_cpt")
-# tictoc::toc() # ~ 900s
-# out.APtoM.v2 = modifyList(out.APtoM.v2, new.cpt)
-# ########### update cpt list elements end ##################
-
 # save rds file for further extraction
 saveRDS(out.APtoM.v2, file = str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome", 
                                    "/MWAS_AirPollution_Metabolome_visit2.rds"))
 
-
-
+############################################################################################
+# save workspace
 save.image(str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome", 
                           "/!Data_for_DataAnalysis_4.rdata"))
 
 
-############################################################################################
 
 

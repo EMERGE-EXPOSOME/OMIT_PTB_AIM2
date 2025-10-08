@@ -17,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "apLCMS", 
                "xMSanalyzer",
                "statmod"
@@ -57,7 +55,7 @@ res2 %>% ls()
 
 ## 3.2 mixture pollutants
 res.mixture = readRDS(str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome/Mixture_analysis_qgcomp", 
-                       "/MWAS_AirPollution_mixture_All(cros_and_long)_results.rds"))
+                       "/MWAS_AirPollution_mixture_Crosssectional_results.rds"))
 res.mixture[["v1"]][["hilic"]][["coef"]][["1m"]]
 
 
@@ -66,7 +64,7 @@ F_annotation = function(
   visit = "v1", # v1, v2
   exposure = "PM25", # "PM25", "CO", "NOx", "mixture"
   window = "1m", # 1m, 3m, 6m, 1y, cpt
-  p.type = "raw", 
+  p.type = "raw", #fdr
   p.threshold = 0.05
   ){
   
@@ -196,7 +194,6 @@ F_annotation = function(
 
   return(ant)
 }
-
 
 # 4 Execute function----
 # Create output folder

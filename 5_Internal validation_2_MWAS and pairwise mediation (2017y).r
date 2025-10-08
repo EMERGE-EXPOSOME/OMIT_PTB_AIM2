@@ -17,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "apLCMS", 
                "xMSanalyzer",
                "statmod", 
@@ -111,12 +109,12 @@ load(str_c(outpath, "/DataAnalysis_for_mediation_analyis_2017y.rdata"))
 tt = c("age_enrollment", "FirstPrenatalBMI", "TAM_comb", "AlcoholUse_MRorSR", # covariates in DAG
        "infant_sex", "gasamp1_wk.10", "gasamp2_wk.10", # modifiers
        "income_3cat", "insurrance", "Education_3.level", "parity_3cat", # other covariates
-       "c_htn", "gh", "gdm", # other complications
+       "gh", "gdm", # other complications
        "GA_deli") 
 cat = c("TAM_comb", "AlcoholUse_MRorSR", # covariates in DAG
        "infant_sex", # modifiers
        "income_3cat", "insurrance", "Education_3.level", "parity_3cat", # other covariates
-       "c_htn", "gh", "gdm") # other complications
+      "gh", "gdm") # other complications
 
 # create TableOne: AllPTBcsAllTerm
 tab1 <-  print(CreateTableOne(vars = tt, 
@@ -208,8 +206,6 @@ Ex.coef.cros = function(i = 1){
   # model
   tmp = NULL
   eqt = paste(meta, " ~ ", expo, " + ", gasamp, " + infant_sex + age_enrollment + FirstPrenatalBMI + TAM_comb + Education_3.level")
-    # + parity_3cat + c_htn +  gh # additional covariates
-    # + income_3cat # significant covariates with both air pollution and PTB
   fit <- lm(as.formula(eqt), data = data)
   tmp <- summary(fit)$coefficients
   if(is.null(tmp) | !(expo %in% row.names(tmp))){

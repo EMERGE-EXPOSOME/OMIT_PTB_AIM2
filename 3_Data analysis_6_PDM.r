@@ -17,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "apLCMS", 
                "xMSanalyzer",
                "statmod", 
@@ -57,7 +55,6 @@ confirmed_metabolites %>%
 # let unassigned metabolites to be blank, so that the unassigned metabolites will not be used
 confirmed_metabolites %<>% 
   dplyr::mutate(Metabolite_1 = ifelse(is.na(Metabolite_1), "", Metabolite_1))
-
 
 # 2.  HDMA ---- 
 ## 2.1 assign metabolites into corresponding scenarios (visits, exposures, outcomes, and detective modes) that being identified in MWAS ----
@@ -98,15 +95,8 @@ XtoM %>%
 XtoM_list %>% 
   as_tibble()
 
-## 2.2 export confirmed metabolites for further processing ----
-# XtoM_list %>%
-#   fwrite(str_c(outpath, "/DataAnalysis_8_PairwiseMediation", 
-#                         "/Confirmed_metabolites_XtoM_rawp0.05.csv"))
-# MtoY_list %>%
-#   fwrite(str_c(outpath, "/DataAnalysis_8_PairwiseMediation", 
-#                         "/Confirmed_metabolites_MtoY_rawp0.05.csv"))
 
-## 2.3 Conduct HDMA ----
+## 2.2 Conduct HDMA ----
 load(str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome", 
                           "/!Data_for_DataAnalysis_4.rdata"))
 ls()
@@ -129,7 +119,7 @@ pairs$Exposure %>% table()
 # 3 Run High-dimensional mediation analysis using PDM ---- 
 ## 3.1 individual pollutant and cross-sectional setting ---- 
 pairs  %>% 
-  dplyr::filter(Exposure != "mixture" & Visit != "v12") -> pair_1
+  dplyr::filter(Exposure != "mixture" & Visit %in% c("v1", "v2")) -> pair_1
 
 pair_1 %>% 
   dplyr::select(Visit, Exposure, Window, Phenotype, Mode, Components) %>%

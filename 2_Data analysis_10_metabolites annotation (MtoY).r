@@ -79,7 +79,6 @@ F_annotation = function(c_file, h_file, p.type, p.threshold){
         full_join(test1, by = "mid") %>% 
         dplyr::mutate(P_fdr = p.adjust(Pvalue_a, method="BH")) %>% 
         dplyr::select(mz, time, Components, Pvalue_a, P_fdr, any_of(c("tvalue_a", "t_a"))) %>% 
-        # for MtoY, we use raw pvalue<0.001 as threshold, since very limited number of metabolites with adjust.p<0.05 were obtained
         dplyr::filter(Pvalue_a < p.threshold) -> neg
     }, 
     "fdr" = {
@@ -88,7 +87,6 @@ F_annotation = function(c_file, h_file, p.type, p.threshold){
         full_join(test1, by = "mid") %>% 
         dplyr::mutate(P_fdr = p.adjust(Pvalue_a, method="BH")) %>% 
         dplyr::select(mz, time, Components, Pvalue_a, P_fdr, any_of(c("tvalue_a", "t_a"))) %>% 
-        # for MtoY, we use raw pvalue<0.001 as threshold, since very limited number of metabolites with adjust.p<0.05 were obtained
         dplyr::filter(P_fdr < p.threshold) -> neg
      }
   )# end switch
@@ -106,7 +104,6 @@ F_annotation = function(c_file, h_file, p.type, p.threshold){
         full_join(test2, by = "mid") %>% 
         dplyr::mutate(P_fdr = p.adjust(Pvalue_a, method="BH")) %>% 
         dplyr::select(mz, time, Components, Pvalue_a, P_fdr, any_of(c("tvalue_a", "t_a"))) %>% 
-        # for MtoY, we use raw pvalue<0.001 as threshold, since very limited number of metabolites with adjust.p<0.05 were obtained
         dplyr::filter(Pvalue_a < p.threshold) -> pos
     }, 
     "fdr" = {
@@ -115,7 +112,6 @@ F_annotation = function(c_file, h_file, p.type, p.threshold){
         full_join(test2, by = "mid") %>% 
         dplyr::mutate(P_fdr = p.adjust(Pvalue_a, method="BH")) %>% 
         dplyr::select(mz, time, Components, Pvalue_a, P_fdr, any_of(c("tvalue_a", "t_a"))) %>% 
-        # for MtoY, we use raw pvalue<0.001 as threshold, since very limited number of metabolites with adjust.p<0.05 were obtained
         dplyr::filter(P_fdr < p.threshold) -> pos
     }
   )# end switch
@@ -233,8 +229,8 @@ plotdata %>%
 
 ggsave(str_c(outpath, "/DataAnalysis_7_Metabolite_annotation_MtoY/Annotated_metabolites_counts", ".png"), height = 10, width = 10, dpi = 600)
 
-
-# 7-Save space ----
+##########################################################
+# save workspace
 save.image(str_c(outpath, "/DataAnalysis_7_Metabolite_annotation_MtoY", 
                 "/!Data_analysis_7_results.rdata"))
 

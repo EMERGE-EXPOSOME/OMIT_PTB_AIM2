@@ -17,8 +17,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "apLCMS", 
                "xMSanalyzer",
                "statmod"
@@ -145,7 +143,6 @@ purrr::map_dfr(res_MtoY$pathways %>% list.names() %>% str_detect(pattern = "v2$"
    }
 }) %>% unique() -> tmp2
 rbind(tmp1, tmp2) %>% unique() -> pathways_and_metabolites_v2.p1
-
 
 ## 1.2 mixture exposure, pathways, and outcome ----
 # read data ----
@@ -444,8 +441,8 @@ pathways_and_metabolites_v2 %>%
   fwrite(str_c(outpath,"/DataAnalysis_9_HDMA/",
                "Full_Overlapping_pathways_and_metabolites(not annotated)_v2.csv"))
 
-# 1.6 export file for SM files showing all overlapping pathways between XtoM and MtoY in each visit --------
-## 1.6.1: visit-1
+# 1.7 export file for SM files showing all overlapping pathways between XtoM and MtoY in each visit --------
+## 1.7.1: visit-1
 pathways_and_metabolites_v1 %>% .$pathways %>% unique() # 10 pathways in visit-1
 
 pathways_and_metabolites_v1 %>% 
@@ -517,7 +514,7 @@ v1.n %>%
   fwrite(str_c(outpath,"/Tables/Cleaned_tables",
                "/SM_Table_for_Overlapping_pathways_and_numbers_of_metabolic_signatures_visit1.csv"))
 
-## 1.6.2: visit-2
+## 1.7.2: visit-2
 pathways_and_metabolites_v2 %>% .$pathways %>% unique() # 10 pathways in visit-1
 
 pathways_and_metabolites_v2 %>% 

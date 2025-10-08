@@ -9,8 +9,6 @@ pacman::p_load("readxl",
                "stringr", 
                "rlist", 
                "tidyverse", 
-               "lmerTest", 
-               "lme4", 
                "readr")
 
 # set work directory----------
@@ -19,7 +17,7 @@ inpath <- str_c(work.dir, "/1_Original_data")
 outpath <- str_c(work.dir, "/3_Outputs/1_Internal_validation")
 if(!dir.exists(outpath)) dir.create(outpath)
 
-# Step 1 Metabolomics Analytic Database Assembly ========================================
+# Step 1 Metabolomics Analytic Database Assembly -------------------------------
 # Step 1.1 Import and Clean the Metabolomic Feature Table--------------------
 # This workflow, we will focus on ATL AA cohort 2017y lab sequence, done by Jones' lab, as internal validation
 

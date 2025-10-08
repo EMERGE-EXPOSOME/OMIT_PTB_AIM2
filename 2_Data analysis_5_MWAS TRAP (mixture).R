@@ -16,8 +16,6 @@ pacman::p_load("readxl",
                "glue", 
                "qgcomp", 
                "data.table", 
-               "lme4", 
-               "lmerTest", 
                "statmod", 
                "R6", 
 			         "tictoc")
@@ -30,6 +28,7 @@ outpath <- str_c(work.dir, "/3_Outputs")
 if(!file.exists(str_c(outpath,"/DataAnalysis_3_AirPollution_Metabolome"))){
   dir.create(str_c(outpath,"/DataAnalysis_3_AirPollution_Metabolome"))
 }
+
 # import data
 load(str_c(outpath, "/DataAnalysis_2_Metabolome_PTB", "/!Data_for_DataAnalysis_3.rdata"))
 
@@ -52,8 +51,6 @@ df_hilic.12 # 1st + 2nd visit
 # data used: df_c18.1, df_hilic.1
 #scenario-2: cross-sectional setting---visit-2 (c18+hilic)
 # data used: df_c18.2, df_hilic.2
-#scenario-3: longitudinal setting---visit-1 + visit-2 (c18+hilic)
-# data used: df_c18.12, df_hilic.12
 
 # Initialize a R6 object to store our results
 res <- R6::R6Class(
@@ -147,7 +144,7 @@ Ex.qg.v1or2 = function(window = "6m",
   data_c18 %>% dplyr::select(all_of(c("age_enrollment", "FirstPrenatalBMI", "TAM_comb", "Education_3.level",
                                       "gasamp1_wk.10", "gasamp2_wk.10", "infant_sex", "visit", "subjectid",
                                       "income_3cat", 
-                                      "parity_3cat", "c_htn", "gh"))) -> C
+                                      "parity_3cat"))) -> C
   df <- dplyr::bind_cols(X, C, M)
   mname <- colnames(M) 
   # # test
@@ -181,7 +178,7 @@ Ex.qg.v1or2 = function(window = "6m",
   data_hilic %>% dplyr::select(all_of(c("age_enrollment", "FirstPrenatalBMI", "TAM_comb", "Education_3.level",
                                       "gasamp1_wk.10", "gasamp2_wk.10", "infant_sex", "visit", "subjectid",
                                       "income_3cat", 
-                                      "parity_3cat", "c_htn", "gh"))) -> C
+                                      "parity_3cat"))) -> C
   df <- dplyr::bind_cols(X, C, M)
   mname <- colnames(M) 
   # # test
@@ -222,7 +219,7 @@ tictoc::toc() # 1.7 hours
 saveRDS(res, file = str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome/Mixture_analysis_qgcomp", 
                                    "/MWAS_AirPollution_mixture_Crosssectional_results.rds"))
 
-
+############################################################################################
 # save image
 save.image(str_c(outpath, "/DataAnalysis_3_AirPollution_Metabolome", 
                           "/!Data_for_DataAnalysis_4.rdata"))
