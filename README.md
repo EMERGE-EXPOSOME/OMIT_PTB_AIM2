@@ -15,6 +15,11 @@ System type: Windows 11 (64-bit) operating system
 - MetaboAnalyst (version 6.0, open-source online tool)
 
 
+The code files were also independently tested on another device with parameters below:
+
+xxxx[to be continued] 
+
+
 (This repo only contains code files executed in R and SAS, so no need to install ArcGIS, or use MetaboAnalyst)
 
 
@@ -88,7 +93,21 @@ remotes::install_github("tianwei-yu/apLCMS")
 ```
 
 
+It usually takes **2-3 hours** installing all R packages as well as their dependencies. 
 
+
+## 3. Run code on demo dataset
+
+xxxxxxxxxxxxx
+
+
+## 4. How to run the software on demo data
+
+xxxxxxxxx
+
+## Contact
+
+If you have any questions, please reach out to Drs. Mengyuan Ren (mren30@emory.edu) and Donghai Liang. 
 
 
 
