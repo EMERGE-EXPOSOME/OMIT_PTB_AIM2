@@ -14,7 +14,9 @@ System type: Windows 11 (64-bit) operating system
 - ArcGIS Pro (version 3.5.0, proprietary, institutionally licensed through Emory University)
 - MetaboAnalyst (version 6.0, open-source online tool)
 
-For R packages, 
+(This repo only contains code files executed in R and SAS, so no need to install ArcGIS, or use MetaboAnalyst)
+
+For R package versions, see below: 
 | Package name | Package version |
 | ------------- | ------------- |
 | apLCMS | 6.6.9
@@ -50,6 +52,7 @@ For R packages,
 | UpSetR | 1.4.0
 | xMSanalyzer | 2.0.6.1
 
+## 2. Equipments that used for running code files
 
 
 Before getting started, the 
