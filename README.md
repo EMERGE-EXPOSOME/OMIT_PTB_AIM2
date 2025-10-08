@@ -14,7 +14,9 @@ System type: Windows 11 (64-bit) operating system
 - ArcGIS Pro (version 3.5.0, proprietary, institutionally licensed through Emory University)
 - MetaboAnalyst (version 6.0, open-source online tool)
 
+
 (This repo only contains code files executed in R and SAS, so no need to install ArcGIS, or use MetaboAnalyst)
+
 
 For R package versions, see below: 
 | Package name | Package version |
@@ -60,3 +62,36 @@ if (!requireNamespace("BiocManager", quietly = TRUE))
 if (!requireNamespace("pacman", quietly = TRUE))
     install.packages("pacman")
 ```
+
+
+### 2.2 Install packages indicated in code files, taking "tidyverse" and "ggplot2" as example: 
+```r
+pacman::p_load("tidyverse", "ggplot2")
+```
+
+
+In some cases, installing package may get failed for several reasons. 
+
+
+------------------
+TO BE CONTINUED
+
+
+install xMSanalyzer, and apLCMS, which we will use for metabolites annotation
+OF NOTE: before installing them, you may need to mannually install ROCS package locally, as well as other dependencies
+including but are not limited to: xcms, ProtGenerics, sva, mixOmics, WGCNA, GO.db
+when you finish this, run the remote::install code below finishing installation
+remotes::install_github("kuppal2/xMSanalyzer")
+remotes::install_github("tianwei-yu/apLCMS")
+
+
+
+
+
+
+
+
+
+
+
+
