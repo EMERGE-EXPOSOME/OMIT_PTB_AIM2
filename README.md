@@ -19,10 +19,17 @@ System type: Windows 11 (64-bit) operating system <br/>
 
 The code files were also independently tested on another device with parameters below:
 
-xxxx[to be continued] 
+#### Hardware:
+Dell Pro Max 14, Intel(R) Core(TM) Ultra 7 265H (2.20 GHz)<br/>
+RAM: 32.0 GB<br/>
+System type: Windows 11 Enterprise (64-bit) operating system<br/>
+
+#### Software:
+- R (version 4.5.0, open-source, GNU General Public License)
+- SAS (version 9.4, proprietary, institutionally licensed through Emory)
 
 
-(This repo only contains code files executed in R and SAS, so no need to install ArcGIS, or use MetaboAnalyst)
+(Of note: This repo only contains code files executed in R and SAS, so no need to install ArcGIS, or use MetaboAnalyst)
 
 
 For R package versions, see below: 
