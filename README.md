@@ -71,18 +71,22 @@ pacman::p_load("tidyverse", "ggplot2")
 
 
 In some cases, installing package may get failed for several reasons. Here we listed instructions for installing specific packages, including xMSanalyzer, and apLCMS, both of which were used for metabolite annotation in this study. 
-Before installing these two R packages, you may need to install ROCS package using .zip file (see here), as well as other dependencies. 
 
 
-------------------
-TO BE CONTINUED
+Before installing these two R packages, you may need to install ROCS package using .tar.gz file ([see here](https://github.com/EMERGE-EXPOSOME/OMIT_PTB_AIM2/blob/main/ROCS_1.3.tar.gz)), as well as other dependencies, including but are not limited to: xcms, ProGenerics, sva, mixOmics, WGCNA, GO.db
 
 
-OF NOTE: before installing them, you may need to mannually install ROCS package locally, as well as other dependencies
-including but are not limited to: xcms, ProtGenerics, sva, mixOmics, WGCNA, GO.db
-when you finish this, run the remote::install code below finishing installation
+```r
+BiocManager::install(c("xcms", "ProGenerics", "sva", "mixOmics", "WGCNA", "GO.db"))
+```
+
+
+When you finish above, run the remote::install code below finishing installation
+```r
 remotes::install_github("kuppal2/xMSanalyzer")
 remotes::install_github("tianwei-yu/apLCMS")
+```
+
 
 
 
