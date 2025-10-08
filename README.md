@@ -52,10 +52,11 @@ For R package versions, see below:
 | UpSetR | 1.4.0
 | xMSanalyzer | 2.0.6.1
 
-## 2. Equipments that used for running code files
-
-
-Before getting started, the 
+## 2. Instructions for R package installation
+### 2.1 Install R package pacman and BiocManager, both of which can be used to install multiple packages in one shot
 ```r
-rm(list=(ls()))
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+if (!requireNamespace("pacman", quietly = TRUE))
+    install.packages("pacman")
 ```
