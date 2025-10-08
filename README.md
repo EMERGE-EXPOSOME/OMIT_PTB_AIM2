@@ -105,7 +105,8 @@ xxxxxxxxxxxxx
 
 ## 4. How to run the software on demo data
 
-xxxxxxxxx
+There are several integrated development environment (IDE) widely used to run R code, including Rstudio, vscode, etc. To run R code on Rstudio, please [see here](https://docs.posit.co/ide/user/ide/guide/code/execution.html) for details. To run R code on vscode, please [see here](https://code.visualstudio.com/docs/languages/r) for instructions. We **recommend using Rstudio** owing to its user-friendly interface. 
+
 
 ## Contact
 
