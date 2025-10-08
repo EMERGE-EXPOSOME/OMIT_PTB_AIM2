@@ -1,6 +1,6 @@
 
 ## Brief description about this repo
-This repository contains code files, demo data, and source data for OMIT PTB Aim2 manuscript. This study, led by Dr. Ren et al, aims to explore metabolic perturbtaions linking traffic-related air pollution to preterm birth in the Atlanta African American Maternal-Child cohort.
+This repository contains code files, demo data, and source data for OMIT PTB Aim2 manuscript. This study, led by Dr. Ren et al, aims to explore metabolic perturbtaions linking traffic-related air pollution (TRAP) to preterm birth (PTB) in the Atlanta African American Maternal-Child cohort. This study investigates the associations between TRAP, maternal metabolome, and PTB risks using metabolome-wide association study (MWAS), pathway enrichment analysis to uncover potential biological mechanisms underlying these associations, and metabolite annotation to confirm metabolites of Level-1 evidence. Using the *meet-in-the-middle* approach, this study identifies novel metabolites as well as metabolic pathways linking TRAP to PTB in both early and late pregnancy. Leveraging mixture analysis and high-dimensional mediation analysis, this study uncovers joint effects of TRAP and metabolites as mediators on PTB. 
 
 ## 1. Equipments that used for running code files
 ### 1.1 Hardware
