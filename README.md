@@ -107,7 +107,7 @@ It usually takes **2-3 hours** installing all R packages as well as their depend
 
 ## 3. Run code on demo dataset
 
-xxxxxxxxxxxxx
+TRAP data are accessible from: https://www.cmascenter.org/r-line/. Due to privacy considerations, metabolomics and PTB data are accessible only through restricted access. Demographic covariate data are not publicly available due to data privacy regulations. Some of cohort data have been stored and can be found on the Environmental Influences on Child Health Outcomes Data and Specimen Hub (ECHO DASH): https://echochildren.org/dash/. 
 
 
 ## 4. How to run the software on demo data
